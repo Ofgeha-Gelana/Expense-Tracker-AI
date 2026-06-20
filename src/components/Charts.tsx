@@ -11,7 +11,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Legend,
 } from "recharts";
 import { CATEGORY_COLORS, Category } from "@/lib/types";
 import { formatCurrency, formatDateShort } from "@/lib/utils";
@@ -55,7 +54,7 @@ export function CategoryPieChart({ byCategory }: CategoryChartProps) {
           ))}
         </Pie>
         <Tooltip
-          formatter={(val: number) => formatCurrency(val)}
+          formatter={(val) => formatCurrency(Number(val))}
           contentStyle={{
             borderRadius: "10px",
             border: "1px solid #e2e8f0",
@@ -119,7 +118,7 @@ export function SpendingBarChart({ expenses }: SpendingBarChartProps) {
           width={50}
         />
         <Tooltip
-          formatter={(val: number) => formatCurrency(val)}
+          formatter={(val) => formatCurrency(Number(val))}
           contentStyle={{ borderRadius: "10px", border: "1px solid #e2e8f0", fontSize: "13px" }}
           cursor={{ fill: "#f8fafc" }}
         />
