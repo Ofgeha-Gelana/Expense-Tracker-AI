@@ -9,7 +9,7 @@ import { ExpenseForm } from "@/components/ExpenseForm";
 import { Modal } from "@/components/ui/Modal";
 import { CategoryBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { exportToCSV } from "@/lib/storage";
+import { ExportDrawer } from "@/components/ExportDrawer";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { Plus, Download, ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -18,6 +18,7 @@ import { Expense } from "@/lib/types";
 export default function DashboardPage() {
   const { expenses, mounted, stats, addExpense } = useExpenses();
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showExportDrawer, setShowExportDrawer] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
 
   function handleAdd(data: Omit<Expense, "id" | "createdAt">) {
@@ -53,9 +54,9 @@ export default function DashboardPage() {
           </div>
           <div className="flex gap-2">
             {expenses.length > 0 && (
-              <Button variant="secondary" onClick={() => exportToCSV(expenses)}>
+              <Button variant="secondary" onClick={() => setShowExportDrawer(true)}>
                 <Download size={14} />
-                Export CSV
+                Export Data
               </Button>
             )}
             <Button onClick={() => setShowAddModal(true)}>
@@ -147,6 +148,12 @@ export default function DashboardPage() {
           onCancel={() => setShowAddModal(false)}
         />
       </Modal>
+
+      <ExportDrawer
+        open={showExportDrawer}
+        onClose={() => setShowExportDrawer(false)}
+        expenses={expenses}
+      />
     </div>
   );
 }
